@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrankOsint</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color:#e5e7eb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container {
+    width:95%;
+    max-width:420px;
+    text-align:center;
+}
+
+.title {
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.sub {
+    font-size:12px;
+    color:#9ca3af;
+    margin-bottom:20px;
+}
+
+.card {
+    background:#0f172a;
+    border:1px solid #1e293b;
+    border-radius:14px;
+    padding:15px;
+    margin-bottom:15px;
+    box-shadow:0 0 20px rgba(37,99,235,0.2);
+}
+
+input {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    background:#020617;
+    color:white;
+    font-size:14px;
+}
+
+button {
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+}
+
+button:active {
+    transform:scale(0.97);
+}
+
+.result {
+    text-align:left;
+    margin-top:10px;
+}
+
+a {
+    display:block;
+    padding:8px;
+    margin:5px 0;
+    background:#020617;
+    border-radius:8px;
+    text-decoration:none;
+    color:#3b82f6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">FrankOsint</div>
+    <div class="sub">FREE VERSION</div>
+
+    <div class="card">
+        <input id="username" placeholder="Ник (username)">
+        <button onclick="searchUser()">Поиск по нику</button>
+    </div>
+
+    <div class="card">
+        <input id="phone" placeholder="Телефон">
+        <button onclick="searchPhone()">Поиск по номеру</button>
+    </div>
+
+    <div class="card">
+        <input id="email" placeholder="Email">
+        <button onclick="searchEmail()">Поиск по email</button>
+    </div>
+
+    <div id="results" class="card result"></div>
+</div>
+
+<script>
+function searchUser() {
+    let u = document.getElementById("username").value;
+    if (!u) return;
+
+    let sites = [
+        ["VK", "https://vk.com/"],
+        ["Telegram", "https://t.me/"],
+        ["Instagram", "https://instagram.com/"],
+        ["TikTok", "https://www.tiktok.com/@"],
+        ["YouTube", "https://www.youtube.com/@"],
+        ["GitHub", "https://github.com/"],
+        ["Twitter/X", "https://x.com/"],
+        ["Reddit", "https://www.reddit.com/user/"],
+        ["Twitch", "https://www.twitch.tv/"],
+        ["Pinterest", "https://pinterest.com/"]
+    ];
+
+    let html = "<b>Результаты:</b>";
+    sites.forEach(s => {
+        html += `<a href="${s[1]+u}" target="_blank">${s[0]}</a>`;
+    });
+
+    document.getElementById("results").innerHTML = html;
+}
+
+function searchPhone() {
+    let p = document.getElementById("phone").value;
+    if (!p) return;
+    window.open("https://www.google.com/search?q=" + p);
+}
+
+function searchEmail() {
+    let e = document.getElementById("email").value;
+    if (!e) return;
+    window.open("https://www.google.com/search?q=" + e);
+}
+</script>
+
+</body>
+</html>
